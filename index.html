@@ -91,7 +91,9 @@
             <div class="chat-window"><div class="chat-header"><h3 id="chat-title">Assistente Virtual</h3><p>Online</p></div><div class="chat-body" id="chat-body"><div class="message ai-message" id="welcome-message">Configure seu agente para começar.</div></div><div class="chat-footer"><input type="text" id="user-input" placeholder="Converse com seu agente..." disabled><button id="send-btn" disabled>›</button></div></div>
         </div>
     </div>
+
 <script>
+
 document.addEventListener('DOMContentLoaded', () => {
     const agentConfig = { mission: '', identity: { name: 'Assistente Virtual', companyName: '', description: '' }, operational: { hours: '', address: '' }, personality: { greeting: '', farewell: '', restrictions: '' }, knowledgeBase: [] };
     const missionButtons = document.querySelectorAll('.mission-buttons button');
@@ -140,10 +142,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     sendBtn.addEventListener('click', handleSendMessage);
     userInput.addEventListener('keyup', (e) => { if (e.key === 'Enter') handleSendMessage(); });
-    function appendMessage(text, type) { const div = document.createElement('div'); div.className = `message ${type-message}`; div.textContent = text; document.getElementById('chat-body').appendChild(div); document.getElementById('chat-body').scrollTop = document.getElementById('chat-body').scrollHeight; }
+    
+    // A CORREÇÃO ESTÁ AQUI
+    function appendMessage(text, type) { 
+        const div = document.createElement('div'); 
+        // A linha abaixo estava com um erro de digitação (`type-message` em vez de `${type}-message`)
+        div.className = `message ${type}-message`; 
+        div.textContent = text; 
+        document.getElementById('chat-body').appendChild(div); 
+        document.getElementById('chat-body').scrollTop = document.getElementById('chat-body').scrollHeight; 
+    }
     function showLoadingIndicator() { const div = document.createElement('div'); div.id = 'loading'; div.className = 'message ai-message'; div.innerHTML = `<div class="loading-dots"><span></span><span></span><span></span></div>`; document.getElementById('chat-body').appendChild(div); document.getElementById('chat-body').scrollTop = document.getElementById('chat-body').scrollHeight; }
     function removeLoadingIndicator() { const loading = document.getElementById('loading'); if(loading) loading.remove(); }
 });
+
 </script>
 </body>
 </html>
